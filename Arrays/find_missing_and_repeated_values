@@ -1,0 +1,21 @@
+class Solution {
+    public int[] findMissingAndRepeatedValues(int[][] grid) {
+        int n=grid.length*grid.length;
+        long SN=(long)n*(n+1)/2;
+        long SN2=(long)n*(n+1)*(2*n+1)/6;
+        long S=0;
+        long S2=0;
+        for(int i=0;i<grid.length;i++){
+            for(int j=0;j<grid.length;j++){
+                S+=(long)grid[i][j];
+                S2+=(long)grid[i][j]*grid[i][j];
+            }
+        }
+        long val1=S-SN;
+        long val2=S2-SN2;
+        val2=val2/val1;
+        long x=(val1+val2)/2;
+        long y=x-val1;
+        return new int[]{(int)x,(int)y};
+    }
+}
